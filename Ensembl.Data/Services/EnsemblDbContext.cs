@@ -28,6 +28,7 @@ public abstract class EnsemblDbContext : DbContext
     public DbSet<GeneArchive> GeneArchives { get; set; }
     public DbSet<GeneAttrib> GeneAttribs { get; set; }
     public DbSet<Interpro> Interpros { get; set; }
+    public DbSet<Karyotype> Karyotypes { get; set; }
     public DbSet<ObjectXref> ObjectXrefs { get; set; }
     public DbSet<OntologyXref> OntologyXrefs { get; set; }
     public DbSet<ProteinFeature> ProteinFeatures { get; set; }

@@ -51,6 +51,9 @@ The [genes](Docs/api-genes.md), [transcripts](Docs/api-transcripts.md) and
 [proteins](Docs/api-proteins.md) APIs retrieve individual feature sequences by
 Ensembl ID, symbol or protein accession. They use the annotation and sequence
 tables for the requested build.
+The [chromosomes](Docs/api-chromosomes.md) API lists chromosome lengths and
+centromere positions of the requested build from the `seq_region` and
+`karyotype` tables.
 The [variant liftover API](Docs/api-liftover.md) converts simple mutations,
 copy-number variants and structural variants in both directions. Exact variant
 breakpoints are verified against the reference sequence in both builds.
