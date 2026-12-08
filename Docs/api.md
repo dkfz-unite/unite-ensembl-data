@@ -26,6 +26,7 @@ Example response:
 
 ## Feature APIs
 
+- [Chromosomes](./api-chromosomes.md)
 - [Genes](./api-genes.md)
 - [Transcripts](./api-transcripts.md)
 - [Proteins](./api-proteins.md)
