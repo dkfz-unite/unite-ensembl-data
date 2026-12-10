@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS base
 WORKDIR /app
 ENV ASPNETCORE_HTTP_PORTS=80
 EXPOSE 80
@@ -9,7 +9,7 @@ FROM continuumio/miniconda3 AS liftover
 RUN conda create -y -p /liftover --override-channels -c conda-forge -c bioconda ucsc-liftover=482 \
     && conda clean -afy
 
-FROM mcr.microsoft.com/dotnet/sdk:9.0 AS restore
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS restore
 ARG USER
 WORKDIR /src
 COPY ["Ensembl.Data/Ensembl.Data.csproj", "Ensembl.Data/"]

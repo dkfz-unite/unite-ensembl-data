@@ -17,3 +17,25 @@ relevant project documentation maintained in
    More specific instructions here supplement the shared guidance.
 
 Keep common rules in `.github`; keep component details in this repository.
+
+## Build and dependencies
+
+The projects target .NET 11 (`net11.0`) and the Dockerfile uses the
+`aspnet:11.0`/`sdk:11.0` images (liftOver comes from a conda stage), so local
+builds need the .NET 11 SDK:
+
+```sh
+dotnet build Ensembl.Data.slnx
+```
+
+- Database access uses Oracle's `MySql.EntityFrameworkCore` 10.0.x (EF Core 10).
+  There is no stable EF Core 11 MySQL provider yet; EF Core 10 runs on .NET 11
+  and handles the C# 14 `array.Contains(...)` span overload used throughout the
+  search services. The local Ensembl server is MySQL 5.6, which the provider
+  still serves for the queries used here.
+- Compare strings in queries with `==`, not `string.Equals(..., StringComparison)`:
+  the provider translates the latter to a `COLLATE` expression it cannot
+  type-map (runtime `InvalidOperationException`). Ensembl columns use
+  case-insensitive collations, so `==` is already case-insensitive.
+- `Unite.Essentials` 2.0.0 (the .NET 11 version), `FluentValidation.AspNetCore`
+  11.3.1 for the liftover request validators.

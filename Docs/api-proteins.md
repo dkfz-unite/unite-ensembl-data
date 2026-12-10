@@ -53,6 +53,34 @@ Single GET requests return a protein JSON object or `404` when no protein
 matches. POST requests return a JSON array, which can be empty when nothing
 matches.
 
+`length` is the number of amino acids, taken from Ensembl's `NumResidues`
+translation attribute (it matches the length of the sequence endpoint's result).
+
+A protein has many cross-references in Ensembl (UniProt, RefSeq, PDB, GO and
+others). Lookups by Ensembl ID, single or bulk, and the protein embedded in a
+transcript report the one from the highest-priority external database
+(`accession`, `symbol`, `database`, `description`); among cross-references with
+the same priority, the one with the lowest `object_xref_id` is used. Proteins
+without cross-references are returned with these fields empty.
+
+An accession or symbol can point to several proteins: isoforms of one gene, or
+the same protein made by several genes (paralog families such as histone H4,
+X/Y pseudoautosomal copies, readthrough genes). Lookups by accession or symbol,
+single or bulk, return one protein per requested value, chosen among proteins
+on chromosomes 1–22, X, Y and MT:
+
+1. the cross-reference from the highest-priority external database;
+2. a gene that is not a readthrough gene (`readthrough_tra` transcript
+   attribute);
+3. the gene with the lowest stable ID (the original gene is older than its
+   copies);
+4. that gene's canonical protein (the translation of its canonical transcript)
+   if it carries the value, otherwise the lowest `object_xref_id`.
+
+The rule uses only data present in both genome builds. For example, `P00533`
+returns the canonical EGFR protein `ENSP00000275493` rather than one of its
+shorter isoforms.
+
 ## Sequence responses
 
 Example:

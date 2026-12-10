@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Ensembl.Data/Ensembl.Data.csproj" />
+  <Project Path="Ensembl.Data.Web/Ensembl.Data.Web.csproj" />
+</Solution>

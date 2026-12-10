@@ -65,8 +65,10 @@ public abstract class EnsemblDbContext : DbContext
         var version = $"GRCh{Genome}";
 
         return CoordSystems
-            .Where(e => e.Name.Equals(name, StringComparison.InvariantCultureIgnoreCase)
-                     && e.Version.Equals(version, StringComparison.InvariantCultureIgnoreCase))
+            // Plain equality: MySQL compares with the column collation (case-insensitive in
+            // Ensembl databases). string.Equals with a StringComparison is translated to a
+            // COLLATE expression that MySql.EntityFrameworkCore 10 cannot type-map.
+            .Where(e => e.Name == name && e.Version == version)
             .Select(e => e.CoordSystemId)
             .ToArray();
     }
